@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication Error — Zyron-AI</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/design-tokens.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="auth-shell antialiased" data-auth-page="auth-error">
+  <header class="auth-topbar">
+    <a href="/login.html" class="flex items-center gap-2.5">
+      <img src="/assets/images/zyron-logo.svg" width="26" height="26" alt="Zyron-AI">
+      <span class="font-title text-title-md text-on-navy tracking-tight leading-none" data-config-text="app:shortName">ZYRON-AI</span>
+    </a>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-[24px] text-critical shrink-0" aria-hidden="true">error</span>
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-config-text="auth:authError.title">Authentication Failed</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-config-text="auth:authError.subtitle">We could not complete your sign-in request.</p>
+        </div>
+      </div>
+
+      <div id="error-reason-text" class="p-3 rounded border border-critical bg-critical-bg text-on-critical-bg font-body text-body-sm">
+        Authentication error occurred.
+      </div>
+
+      <a href="/login.html" class="w-full h-10 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg inline-flex items-center justify-center" data-config-text="auth:authError.retryButton">
+        Return to Sign In
+      </a>
+    </section>
+  </main>
+
+  <script src="/js/config-loader.js"></script>
+  <script src="/js/api-client.js"></script>
+  <script src="/js/route-guard.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

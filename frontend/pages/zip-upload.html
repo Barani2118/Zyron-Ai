@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZIP Upload — Zyron-AI</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/design-tokens.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/forms.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased" data-page="zip-upload">
+  <div class="min-h-screen flex bg-light-background">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-scrim/50 z-40 lg:hidden hidden" aria-hidden="true"></div>
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 w-[240px] shrink-0 min-h-screen bg-navy text-on-navy border-r border-navy-border flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col">
+        <div class="h-14 px-4 flex items-center justify-between border-b border-navy-border">
+          <a href="/pages/dashboard.html" class="flex items-center gap-2.5">
+            <img src="/assets/images/zyron-logo.svg" width="26" height="26" alt="Zyron-AI" class="shrink-0">
+            <span class="font-title text-title-md text-on-navy tracking-tight leading-none" data-config-text="app:shortName">ZYRON-AI</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-1 rounded text-on-navy/70 hover:text-on-navy hover:bg-navy-surface"><span class="material-symbols-outlined text-[20px]">close</span></button>
+        </div>
+        <nav class="px-3 py-3 flex flex-col gap-1">
+          <a href="/pages/dashboard.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-label text-label-lg">Dashboard</span></a>
+          <a href="/pages/projects.html" aria-current="page" class="flex items-center justify-between gap-2.5 px-2.5 py-2 rounded bg-light-primary-container text-light-on-primary-container">
+            <div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">folder_managed</span><span class="font-label text-label-lg">Projects</span></div>
+            <span id="sidebar-projects-count" class="font-label text-label-sm tabular-nums">0</span>
+          </a>
+          <a href="/pages/scan-configuration.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy"><span class="material-symbols-outlined text-[18px]">radar</span><span class="font-label text-label-lg">Security Scanning</span></a>
+          <a href="/pages/issues.html" class="flex items-center justify-between gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy">
+            <div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">bug_report</span><span class="font-label text-label-lg">Issues</span></div>
+            <span id="sidebar-issues-count" class="font-label text-label-sm px-1.5 py-0.5 rounded-sm bg-critical text-on-critical tabular-nums">0</span>
+          </a>
+          <a href="/pages/code-comparison.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy"><span class="material-symbols-outlined text-[18px]">build_circle</span><span class="font-label text-label-lg">Remediation</span></a>
+          <a href="/pages/reports.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy"><span class="material-symbols-outlined text-[18px]">assessment</span><span class="font-label text-label-lg">Reports</span></a>
+          <a href="/pages/settings.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-label text-label-lg">Settings</span></a>
+        </nav>
+      </div>
+      <div class="p-3 border-t border-navy-border">
+        <div class="px-2.5 py-2 rounded bg-navy-surface border border-navy-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2"><span id="sidebar-engines-dot" class="w-2 h-2 rounded-full bg-medium"></span><span id="sidebar-engines-status" class="font-label text-label-sm text-on-navy/90">Checking engines...</span></div>
+          <span class="font-mono text-mono-sm text-on-navy/60" data-config-text="app:version">v2.4</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-14 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-light-on-surface-variant min-w-0">
+            <a href="/pages/projects.html" class="font-body text-body-sm hover:text-light-primary truncate">Projects</a>
+            <span class="material-symbols-outlined text-[16px] text-light-outline">chevron_right</span>
+            <a href="/pages/project-create.html" class="font-body text-body-sm hover:text-light-primary truncate">Create Project</a>
+            <span class="material-symbols-outlined text-[16px] text-light-outline">chevron_right</span>
+            <span class="font-label text-label-lg text-light-on-surface truncate">ZIP Upload</span>
+          </nav>
+        </div>
+        <a href="/pages/project-create.html" class="inline-flex items-center gap-1.5 h-9 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Cancel</a>
+      </header>
+
+      <main class="flex-1 p-4 lg:p-6 max-w-3xl w-full mx-auto flex flex-col gap-5">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-config-text="scanning:zipUpload.title">Upload Source Code Archive</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-config-text="scanning:zipUpload.subtitle">
+            Upload a compressed .zip source archive for isolated static analysis, secret detection, and dependency scanning.
+          </p>
+        </div>
+
+        <div id="zip-error-banner" class="hidden form-error-banner" role="alert"></div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface" data-config-text="scanning:zipUpload.projectNameLabel">Project Name</span>
+          <input id="zip-project-name" type="text" placeholder="e.g., payments-service-snapshot" class="w-full h-10 px-3 text-body-md">
+        </label>
+
+        <!-- Drag-and-Drop Upload Area -->
+        <div id="zip-dropzone" class="bg-light-surface-container-lowest border-2 border-dashed border-light-outline rounded-md p-8 flex flex-col items-center justify-center text-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-light-primary-soft text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]">upload_file</span>
+          </div>
+          <div>
+            <p class="font-title text-title-md text-light-on-surface" data-config-text="scanning:zipUpload.dropzoneTitle">Drag and drop your archive here</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-config-text="scanning:zipUpload.dropzoneHint">
+              Accepted format: .zip · Enforced ZIP Slip, symlink, and archive size protection
+            </p>
+          </div>
+          <label class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-md text-light-on-surface">
+            <span class="material-symbols-outlined text-[18px]">folder_open</span>
+            <span data-config-text="scanning:zipUpload.browseButton">Browse Files</span>
+            <input id="zip-file-input" type="file" accept=".zip" class="hidden">
+          </label>
+        </div>
+
+        <!-- Upload, Validation, and Extraction Status -->
+        <section id="zip-status-card" aria-label="Archive validation status" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-light-primary">folder_zip</span>
+              <div>
+                <p id="uploaded-file-name" class="font-mono text-mono-md text-light-on-surface">archive.zip</p>
+                <p id="uploaded-file-meta" class="font-body text-body-sm text-light-on-surface-variant">Uploading...</p>
+              </div>
+            </div>
+            <span id="uploaded-badge" class="font-label text-label-sm px-2 py-0.5 rounded-sm bg-low-bg text-on-low-bg">Uploading</span>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+            <div id="zip-progress-bar" class="h-full bg-light-primary rounded-full" style="width: 0%"></div>
+          </div>
+
+          <div id="zip-checks-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-light-outline-variant">
+            <div class="p-3 rounded bg-light-surface border border-light-outline-variant flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-fixed mt-0.5">check_circle</span>
+              <div>
+                <p class="font-label text-label-md text-light-on-surface">File Validation Passed</p>
+                <p id="zip-sha-text" class="font-body text-body-sm text-light-on-surface-variant">SHA-256 verified · No path traversal or unsafe symlinks</p>
+              </div>
+            </div>
+            <div class="p-3 rounded bg-light-surface border border-light-outline-variant flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-fixed mt-0.5">check_circle</span>
+              <div>
+                <p class="font-label text-label-md text-light-on-surface">Extraction Complete</p>
+                <p id="zip-extract-text" class="font-body text-body-sm text-light-on-surface-variant">0 source files indexed</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="zip-actions-row" class="hidden flex items-center justify-end gap-2 pt-2">
+            <a href="/pages/projects.html" class="px-3.5 py-2 rounded border border-light-outline-variant text-label-md font-label text-light-on-surface hover:bg-light-surface-container-low" data-config-text="scanning:zipUpload.saveButton">Save to Projects</a>
+            <a id="zip-configure-scan-link" href="/pages/scan-configuration.html" class="px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container text-label-lg font-label" data-config-text="scanning:zipUpload.configureScanButton">Configure Security Scan →</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/config-loader.js"></script>
+  <script src="/js/api-client.js"></script>
+  <script src="/js/route-guard.js"></script>
+  <script src="/js/navigation.js"></script>
+  <script src="/js/uploads.js"></script>
+</body>
+</html>

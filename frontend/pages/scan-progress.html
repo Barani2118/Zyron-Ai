@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Scan Progress — Zyron-AI</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/design-tokens.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/code-viewer.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased" data-page="scan-progress">
+  <div class="min-h-screen flex bg-light-background">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-scrim/50 z-40 lg:hidden hidden" aria-hidden="true"></div>
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 w-[240px] shrink-0 min-h-screen bg-navy text-on-navy border-r border-navy-border flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col">
+        <div class="h-14 px-4 flex items-center justify-between border-b border-navy-border">
+          <a href="/pages/dashboard.html" class="flex items-center gap-2.5"><img src="/assets/images/zyron-logo.svg" width="26" height="26" alt="Zyron-AI"><span class="font-title text-title-md text-on-navy tracking-tight leading-none" data-config-text="app:shortName">ZYRON-AI</span></a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-1 rounded text-on-navy/70 hover:text-on-navy hover:bg-navy-surface"><span class="material-symbols-outlined text-[20px]">close</span></button>
+        </div>
+        <nav class="px-3 py-3 flex flex-col gap-1">
+          <a href="/pages/dashboard.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-label text-label-lg">Dashboard</span></a>
+          <a href="/pages/projects.html" class="flex items-center justify-between gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">folder_managed</span><span class="font-label text-label-lg">Projects</span></div><span id="sidebar-projects-count" class="font-label text-label-sm text-on-navy/60 tabular-nums">0</span></a>
+          <a href="/pages/scan-configuration.html" aria-current="page" class="flex items-center gap-2.5 px-2.5 py-2 rounded bg-light-primary-container text-light-on-primary-container"><span class="material-symbols-outlined text-[18px]">radar</span><span class="font-label text-label-lg">Security Scanning</span></a>
+          <a href="/pages/issues.html" class="flex items-center justify-between gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">bug_report</span><span class="font-label text-label-lg">Issues</span></div><span id="sidebar-issues-count" class="font-label text-label-sm px-1.5 py-0.5 rounded-sm bg-critical text-on-critical tabular-nums">0</span></a>
+          <a href="/pages/code-comparison.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy"><span class="material-symbols-outlined text-[18px]">build_circle</span><span class="font-label text-label-lg">Remediation</span></a>
+          <a href="/pages/reports.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy"><span class="material-symbols-outlined text-[18px]">assessment</span><span class="font-label text-label-lg">Reports</span></a>
+          <a href="/pages/settings.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-label text-label-lg">Settings</span></a>
+        </nav>
+      </div>
+      <div class="p-3 border-t border-navy-border">
+        <div class="px-2.5 py-2 rounded bg-navy-surface border border-navy-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2"><span id="sidebar-engines-dot" class="w-2 h-2 rounded-full bg-medium"></span><span id="sidebar-engines-status" class="font-label text-label-sm text-on-navy/90">Checking engines...</span></div>
+          <span class="font-mono text-mono-sm text-on-navy/60" data-config-text="app:version">v2.4</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-14 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-light-on-surface-variant min-w-0">
+            <a href="/pages/scan-configuration.html" class="font-body text-body-sm hover:text-light-primary truncate">Security Scanning</a>
+            <span class="material-symbols-outlined text-[16px] text-light-outline">chevron_right</span>
+            <span id="progress-breadcrumb" class="font-label text-label-lg text-light-on-surface truncate">Live Scan Progress</span>
+          </nav>
+        </div>
+        <a id="view-results-link" href="/pages/scan-results.html" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md">View Results →</a>
+      </header>
+
+      <main class="flex-1 p-4 lg:p-6 max-w-5xl w-full mx-auto flex flex-col gap-5">
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h1 id="scan-heading" class="font-headline text-headline-md text-light-on-surface">Loading scan...</h1>
+                <span id="scan-status-pill" class="font-label text-label-sm px-2 py-0.5 rounded-sm bg-low-bg text-on-low-bg">Queued</span>
+              </div>
+              <p id="scan-meta-line" class="font-mono text-mono-sm text-light-on-surface-variant mt-1">Initializing...</p>
+            </div>
+            <button id="abort-scan-btn" type="button" class="px-3 py-1.5 rounded border border-critical/40 text-critical hover:bg-critical-bg font-label text-label-md" data-config-text="scanning:progress.abortButton">Abort Scan</button>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+            <div id="scan-progress-bar" class="h-full bg-light-primary rounded-full" style="width: 5%"></div>
+          </div>
+        </section>
+
+        <section aria-label="Individual scanner execution status" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="px-4 py-3 border-b border-light-outline-variant flex items-center justify-between">
+            <h2 class="font-title text-title-md text-light-on-surface">Scanner Engine Execution</h2>
+            <span id="scanner-counts-summary" class="font-body text-body-sm text-light-on-surface-variant">Waiting for updates...</span>
+          </div>
+          <div id="scanner-status-rows" class="divide-y divide-light-outline-variant"></div>
+        </section>
+
+        <section id="scan-console" aria-label="Scanner execution logs" class="scanner-console p-4 flex flex-col gap-1">
+          <div class="text-on-navy/60 mb-1" data-config-text="scanning:progress.consoleHeader">[zyron-scanner] Streaming real backend execution telemetry...</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/config-loader.js"></script>
+  <script src="/js/api-client.js"></script>
+  <script src="/js/route-guard.js"></script>
+  <script src="/js/navigation.js"></script>
+  <script src="/js/scan-progress.js"></script>
+</body>
+</html>

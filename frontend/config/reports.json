@@ -1,0 +1,14 @@
+{
+  "title": "Security & Remediation Reports",
+  "subtitle": "Vulnerability detection summaries, scanner breakdowns, remediation metrics, and downloadable PDF/CSV exports.",
+  "scheduledMonitoringLink": "Scheduled Monitoring",
+  "generatePdfButton": "Generate PDF Report",
+  "generateCsvButton": "Export CSV Report",
+  "reportTypes": {
+    "vulnerability_detection": "Vulnerability Detection Report",
+    "remediation": "Remediation Report",
+    "project_summary": "Project Security Summary",
+    "verification": "Verification Results Report"
+  },
+  "emptyHistory": "No generated reports yet. Generate a PDF or CSV report above."
+}

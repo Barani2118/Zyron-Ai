@@ -1,0 +1,43 @@
+{
+  "colors": {
+    "navy": "#0B1C30",
+    "onNavy": "#F8FAFC",
+    "navySurface": "#152842",
+    "navyBorder": "#233958",
+    "primary": "#0037B0",
+    "primaryContainer": "#1D4ED8",
+    "primarySoft": "#EFF6FF",
+    "onPrimarySoft": "#1E3A8A",
+    "background": "#F8FAFC",
+    "surfaceLowest": "#FFFFFF",
+    "surfaceLow": "#F1F5F9",
+    "surfaceContainer": "#E2E8F0",
+    "onSurface": "#0B1C30",
+    "onSurfaceVariant": "#475569",
+    "outline": "#64748B",
+    "outlineVariant": "#CBD5E1",
+    "critical": "#DC2626",
+    "criticalBg": "#FEF2F2",
+    "onCriticalBg": "#991B1B",
+    "high": "#EA580C",
+    "highBg": "#FFF7ED",
+    "onHighBg": "#9A3412",
+    "medium": "#B45309",
+    "mediumBg": "#FFFBEB",
+    "onMediumBg": "#92400E",
+    "low": "#1D4ED8",
+    "lowBg": "#EFF6FF",
+    "onLowBg": "#1E40AF",
+    "fixed": "#15803D",
+    "fixedBg": "#F0FDF4",
+    "onFixedBg": "#166534",
+    "info": "#475569",
+    "infoBg": "#F1F5F9",
+    "onInfoBg": "#334155"
+  },
+  "fonts": {
+    "display": "'Archivo', sans-serif",
+    "body": "'Reddit Sans', sans-serif",
+    "mono": "'Source Code Pro', monospace"
+  }
+}

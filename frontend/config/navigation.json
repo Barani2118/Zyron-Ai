@@ -1,0 +1,71 @@
+{
+  "sidebar": [
+    {
+      "key": "dashboard",
+      "label": "Dashboard",
+      "icon": "dashboard",
+      "href": "/pages/dashboard.html"
+    },
+    {
+      "key": "projects",
+      "label": "Projects",
+      "icon": "folder_managed",
+      "href": "/pages/projects.html",
+      "badgeKey": "projects"
+    },
+    {
+      "key": "scanning",
+      "label": "Security Scanning",
+      "icon": "radar",
+      "href": "/pages/scan-configuration.html"
+    },
+    {
+      "key": "issues",
+      "label": "Issues",
+      "icon": "bug_report",
+      "href": "/pages/issues.html",
+      "badgeKey": "openCriticalHigh",
+      "badgeVariant": "critical"
+    },
+    {
+      "key": "remediation",
+      "label": "Remediation",
+      "icon": "build_circle",
+      "href": "/pages/code-comparison.html"
+    },
+    {
+      "key": "reports",
+      "label": "Reports",
+      "icon": "assessment",
+      "href": "/pages/reports.html"
+    },
+    {
+      "key": "settings",
+      "label": "Settings",
+      "icon": "settings",
+      "href": "/pages/settings.html"
+    }
+  ],
+  "secondaryLinks": {
+    "scanHistory": {
+      "label": "Scan History",
+      "href": "/pages/scan-history.html"
+    },
+    "scheduledMonitoring": {
+      "label": "Scheduled Monitoring",
+      "href": "/pages/scheduled-monitoring.html"
+    }
+  },
+  "header": {
+    "searchPlaceholder": "Search issues, repos, CVE...",
+    "searchShortcut": "⌘K",
+    "quickScanLabel": "Run Quick Scan",
+    "notificationsTitle": "Security Alerts",
+    "noNotifications": "No recent security alerts.",
+    "profileMenu": {
+      "settingsLabel": "Account & Settings",
+      "reportsLabel": "Audit & Compliance Reports",
+      "logoutLabel": "Sign out"
+    }
+  }
+}

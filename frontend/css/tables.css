@@ -1,0 +1,22 @@
+/* Data Tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-indent: 0;
+}
+
+.border-collapse {
+  border-collapse: collapse;
+}
+
+th {
+  font-weight: 600;
+}
+
+td, th {
+  vertical-align: middle;
+}
+
+tbody tr {
+  transition: background-color var(--duration-state) var(--ease-state);
+}

@@ -1,0 +1,24 @@
+{
+  "connection": {
+    "title": "GitHub Repository Connection",
+    "subtitle": "Authorize Zyron-AI to access public and private repositories for automated SAST and secret scanning.",
+    "connectedStatus": "Authorized",
+    "disconnectedStatus": "Not Connected",
+    "notConfiguredTitle": "GitHub OAuth Integration Not Configured",
+    "notConfiguredDescription": "Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET in your backend .env file to enable live GitHub OAuth repository access.",
+    "connectButton": "Connect GitHub Account",
+    "reauthorizeButton": "Re-authorize",
+    "disconnectButton": "Disconnect",
+    "browseButton": "Browse Repositories →",
+    "securityTitle": "Read-Only Source Access by Default",
+    "securityBody": "Zyron-AI clones repositories ephemerally into isolated scan workspaces. Source code is never modified automatically; pull requests or changes occur only after explicit developer approval."
+  },
+  "selection": {
+    "title": "Select Repositories & Branches",
+    "subtitle": "Choose repositories from your authorized GitHub account and specify the target branch to scan.",
+    "searchPlaceholder": "Search repositories...",
+    "importButton": "Import Selected",
+    "emptyTitle": "No repositories loaded",
+    "emptyDescription": "Connect your GitHub account with repo permissions to browse public and private repositories."
+  }
+}

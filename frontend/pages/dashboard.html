@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Overview — Zyron-AI</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/design-tokens.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/forms.css">
+  <link rel="stylesheet" href="/css/tables.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-light-background">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-scrim/50 z-40 lg:hidden hidden" aria-hidden="true"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 w-[240px] shrink-0 min-h-screen bg-navy text-on-navy border-r border-navy-border flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col">
+        <div class="h-14 px-4 flex items-center justify-between border-b border-navy-border">
+          <a href="/pages/dashboard.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary rounded">
+            <img src="/assets/images/zyron-logo.svg" width="26" height="26" alt="Zyron-AI" class="shrink-0">
+            <span class="font-title text-title-md text-on-navy tracking-tight leading-none" data-config-text="app:shortName">ZYRON-AI</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-1 rounded text-on-navy/70 hover:text-on-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="px-3 py-3 flex flex-col gap-1">
+          <a href="/pages/dashboard.html" aria-current="page" class="flex items-center gap-2.5 px-2.5 py-2 rounded bg-light-primary-container text-light-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-config-text="navigation:sidebar.0.label">Dashboard</span>
+          </a>
+          <a href="/pages/projects.html" class="flex items-center justify-between gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy transition-colors duration-state-change">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_managed</span>
+              <span class="font-label text-label-lg" data-config-text="navigation:sidebar.1.label">Projects</span>
+            </div>
+            <span id="sidebar-projects-count" class="font-label text-label-sm text-on-navy/60 tabular-nums">0</span>
+          </a>
+          <a href="/pages/scan-configuration.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radar</span>
+            <span class="font-label text-label-lg" data-config-text="navigation:sidebar.2.label">Security Scanning</span>
+          </a>
+          <a href="/pages/issues.html" class="flex items-center justify-between gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy transition-colors duration-state-change">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bug_report</span>
+              <span class="font-label text-label-lg" data-config-text="navigation:sidebar.3.label">Issues</span>
+            </div>
+            <span id="sidebar-issues-count" class="font-label text-label-sm px-1.5 py-0.5 rounded-sm bg-critical text-on-critical tabular-nums">0</span>
+          </a>
+          <a href="/pages/code-comparison.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">build_circle</span>
+            <span class="font-label text-label-lg" data-config-text="navigation:sidebar.4.label">Remediation</span>
+          </a>
+          <a href="/pages/reports.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assessment</span>
+            <span class="font-label text-label-lg" data-config-text="navigation:sidebar.5.label">Reports</span>
+          </a>
+          <a href="/pages/settings.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-navy/80 hover:bg-navy-surface hover:text-on-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-config-text="navigation:sidebar.6.label">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-navy-border">
+        <div class="px-2.5 py-2 rounded bg-navy-surface border border-navy-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="sidebar-engines-dot" class="w-2 h-2 rounded-full bg-medium" aria-hidden="true"></span>
+            <span id="sidebar-engines-status" class="font-label text-label-sm text-on-navy/90">Checking engines...</span>
+          </div>
+          <span class="font-mono text-mono-sm text-on-navy/60" data-config-text="app:version">v2.4</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN SHELL COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- TOP HEADER -->
+      <header class="h-14 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-light-on-surface-variant min-w-0">
+            <span class="font-body text-body-sm hidden sm:inline truncate" data-config-text="app:name">Zyron-AI</span>
+            <span class="material-symbols-outlined text-[16px] hidden sm:inline text-light-outline" aria-hidden="true">chevron_right</span>
+            <span class="font-label text-label-lg text-light-on-surface truncate">Dashboard</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="hidden md:flex items-center relative w-64 lg:w-72">
+            <span class="material-symbols-outlined text-[18px] text-light-outline absolute left-2.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" data-config-placeholder="navigation:header.searchPlaceholder" placeholder="Search issues, repos, CVE..." aria-label="Global search" class="w-full h-9 pl-8 pr-10 rounded bg-light-surface border border-light-outline-variant text-body-sm text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <kbd class="absolute right-2 px-1.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm border border-light-outline-variant pointer-events-none">⌘K</kbd>
+          </div>
+
+          <button id="quick-scan-btn" type="button" class="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span class="font-label text-label-lg" data-config-text="navigation:header.quickScanLabel">Run Quick Scan</span>
+          </button>
+
+          <div class="relative">
+            <button id="notifications-btn" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-critical" aria-hidden="true"></span>
+            </button>
+            <div id="notifications-popover" class="hidden absolute right-0 mt-2 w-80 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg z-40">
+              <div class="px-3.5 py-2.5 border-b border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface">Security Alerts</span>
+                <span id="notifications-unread-count" class="font-label text-label-sm text-light-primary">0 recent</span>
+              </div>
+              <div id="notifications-list" class="divide-y divide-light-outline-variant"></div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <button id="profile-btn" type="button" aria-expanded="false" class="flex items-center gap-2 pl-1.5 pr-2 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low h-9">
+              <span class="w-7 h-7 rounded-sm bg-navy text-on-navy flex items-center justify-center">
+                <span id="header-user-initials" class="font-label text-label-sm">ZU</span>
+              </span>
+              <span id="header-user-name" class="font-label text-label-md text-light-on-surface hidden sm:inline">Developer</span>
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-52 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg py-1 z-40">
+              <div class="px-3 py-2 border-b border-light-outline-variant">
+                <p id="profile-menu-name" class="font-label text-label-md text-light-on-surface">Developer</p>
+                <p id="profile-menu-email" class="font-body text-body-sm text-light-on-surface-variant truncate"></p>
+              </div>
+              <a href="/pages/settings.html" class="block px-3 py-2 text-body-sm text-light-on-surface hover:bg-light-surface-container-low">Account &amp; Settings</a>
+              <a href="/pages/reports.html" class="block px-3 py-2 text-body-sm text-light-on-surface hover:bg-light-surface-container-low">Reports &amp; Exports</a>
+              <button id="header-logout-btn" type="button" class="w-full text-left px-3 py-2 text-body-sm text-critical hover:bg-critical-bg/50">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-4 lg:p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-config-text="dashboard:title">Security Overview</h1>
+            <p id="dashboard-subtitle" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">
+              Loading live security posture from database...
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="/pages/project-create.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span class="font-label text-label-md" data-config-text="dashboard:actions.addProject">Add Project</span>
+            </a>
+            <a href="/pages/reports.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+              <span class="font-label text-label-md" data-config-text="dashboard:actions.exportSummary">Export Summary</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- COMPACT SECURITY POSTURE SUMMARY STRIP -->
+        <section aria-label="Security posture summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <a href="/pages/issues.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-config-text="dashboard:cards.criticalHigh.label">Critical &amp; High Issues</span>
+              <span class="material-symbols-outlined text-[18px] text-critical" aria-hidden="true">error</span>
+            </div>
+            <div class="flex items-baseline gap-2.5 tabular-nums">
+              <span id="kpi-crit-high" class="font-display text-display-md text-light-on-surface">0</span>
+              <span id="kpi-crit-badge" class="font-label text-label-sm px-1.5 py-0.5 rounded-sm bg-critical-bg text-on-critical-bg">0 Critical</span>
+              <span id="kpi-high-badge" class="font-label text-label-sm px-1.5 py-0.5 rounded-sm bg-high-bg text-on-high-bg">0 High</span>
+            </div>
+            <span class="font-body text-body-sm text-light-primary" data-config-text="dashboard:cards.criticalHigh.linkText">View prioritized queue →</span>
+          </a>
+
+          <a href="/pages/projects.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-config-text="dashboard:cards.projectsRisk.label">Projects at Risk</span>
+              <span class="material-symbols-outlined text-[18px] text-high" aria-hidden="true">folder_open</span>
+            </div>
+            <div class="flex items-baseline gap-2 tabular-nums">
+              <span id="kpi-projects-risk" class="font-display text-display-md text-light-on-surface">0</span>
+              <span id="kpi-projects-total" class="font-body text-body-sm text-light-on-surface-variant">of 0 active projects</span>
+            </div>
+            <span id="kpi-projects-breakdown" class="font-body text-body-sm text-light-on-surface-variant">0 GitHub · 0 ZIP · 0 Website</span>
+          </a>
+
+          <a href="/pages/code-comparison.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-config-text="dashboard:cards.remediationRate.label">Remediation Rate</span>
+              <span class="material-symbols-outlined text-[18px] text-fixed" aria-hidden="true">verified</span>
+            </div>
+            <div class="flex items-baseline gap-2 tabular-nums">
+              <span id="kpi-remediation-rate" class="font-display text-display-md text-light-on-surface">0.0%</span>
+              <span id="kpi-remediation-counts" class="font-body text-body-sm text-on-fixed-bg">0 fixed / 0 total</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+              <div id="kpi-remediation-bar" class="h-full bg-fixed rounded-full" style="width: 0%"></div>
+            </div>
+          </a>
+
+          <a href="/pages/scan-history.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 hover:border-light-primary transition-colors duration-state-change flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-config-text="dashboard:cards.recentScans.label">Total Scans</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">radar</span>
+            </div>
+            <div class="flex items-baseline gap-2 tabular-nums">
+              <span id="kpi-scans-total" class="font-display text-display-md text-light-on-surface">0</span>
+              <span id="kpi-scans-badge" class="font-label text-label-sm px-1.5 py-0.5 rounded-sm bg-fixed-bg text-on-fixed-bg">0 completed</span>
+            </div>
+            <span id="kpi-scans-meta" class="font-body text-body-sm text-light-on-surface-variant">Avg duration 0s · 0 failed</span>
+          </a>
+        </section>
+
+        <!-- MIDDLE ANALYTICAL ROW -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <section aria-label="Vulnerability trend" class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface" data-config-text="dashboard:trend.title">Vulnerability Trend</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-config-text="dashboard:trend.subtitle">Open Critical/High findings vs. verified remediations</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="/pages/reports.html" class="text-label-md font-label text-light-primary hover:underline" data-config-text="dashboard:trend.fullReport">Full Report</a>
+              </div>
+            </div>
+
+            <div class="w-full overflow-x-auto">
+              <svg id="trend-svg" viewBox="0 0 640 190" class="w-full h-48" role="img" aria-label="Vulnerability trend line chart">
+                <line x1="40" y1="20" x2="620" y2="20" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="40" y1="60" x2="620" y2="60" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="40" y1="100" x2="620" y2="100" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="40" y1="140" x2="620" y2="140" stroke="#CBD5E1" stroke-width="1"></line>
+                <text id="trend-y-max" x="32" y="24" text-anchor="end" fill="#64748B" font-size="11" font-family="Source Code Pro, monospace">12</text>
+                <text id="trend-y-mid" x="32" y="84" text-anchor="end" fill="#64748B" font-size="11" font-family="Source Code Pro, monospace">6</text>
+                <text x="32" y="144" text-anchor="end" fill="#64748B" font-size="11" font-family="Source Code Pro, monospace">0</text>
+                <g id="trend-x-labels"></g>
+                <polyline id="trend-fixed-line" fill="none" stroke="#15803D" stroke-width="2.2" points="48,140 615,140"></polyline>
+                <polyline id="trend-high-line" fill="none" stroke="#EA580C" stroke-width="2" points="48,140 615,140"></polyline>
+                <polyline id="trend-crit-line" fill="none" stroke="#DC2626" stroke-width="2" points="48,140 615,140"></polyline>
+              </svg>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-5 pt-2 border-t border-light-outline-variant">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-fixed" aria-hidden="true"></span>
+                <span id="legend-fixed" class="font-body text-body-sm text-light-on-surface-variant">Verified Fixed (0)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-high" aria-hidden="true"></span>
+                <span id="legend-high" class="font-body text-body-sm text-light-on-surface-variant">Open High (0)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-critical" aria-hidden="true"></span>
+                <span id="legend-crit" class="font-body text-body-sm text-light-on-surface-variant">Open Critical (0)</span>
+              </div>
+            </div>
+          </section>
+
+          <section aria-label="Scanner execution summary" class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface" data-config-text="dashboard:scanners.title">Scanner Execution Summary</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-config-text="dashboard:scanners.subtitle">Active SAST, secret, dependency &amp; DAST engines</p>
+              </div>
+              <a href="/pages/scan-configuration.html" class="text-label-md font-label text-light-primary hover:underline" data-config-text="dashboard:scanners.configure">Configure</a>
+            </div>
+
+            <div id="scanner-summary-list" class="divide-y divide-light-outline-variant border border-light-outline-variant rounded"></div>
+
+            <div class="pt-1 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-label-sm font-label text-light-on-surface-variant">
+                <span id="dist-label">Open Severity Distribution (0 total)</span>
+                <span id="dist-counts" class="tabular-nums">0C · 0H · 0M · 0L</span>
+              </div>
+              <div class="w-full h-2 rounded-full overflow-hidden flex bg-light-surface-container">
+                <div id="dist-bar-crit" class="bg-critical h-full" style="width: 0%"></div>
+                <div id="dist-bar-high" class="bg-high h-full" style="width: 0%"></div>
+                <div id="dist-bar-med" class="bg-medium h-full" style="width: 0%"></div>
+                <div id="dist-bar-low" class="bg-low h-full" style="width: 0%"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- BOTTOM OPERATIONAL ROW -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <section aria-label="Project security status" class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="px-4 py-3 border-b border-light-outline-variant flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-light-on-surface" data-config-text="dashboard:projectTable.title">Project Security Status</h2>
+              <a id="all-projects-link" href="/pages/projects.html" class="text-label-md font-label text-light-primary hover:underline">All Projects (0)</a>
+            </div>
+            <div class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-4 py-2 text-light-on-surface-variant"><span class="font-label text-label-md">Project</span></th>
+                    <th scope="col" class="px-3 py-2 text-light-on-surface-variant"><span class="font-label text-label-md">Source</span></th>
+                    <th scope="col" class="px-3 py-2 text-light-on-surface-variant"><span class="font-label text-label-md">Issues (C/H/M)</span></th>
+                    <th scope="col" class="px-3 py-2 text-light-on-surface-variant"><span class="font-label text-label-md">Health</span></th>
+                    <th scope="col" class="px-4 py-2 text-right text-light-on-surface-variant"><span class="font-label text-label-md">Last Scan</span></th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-projects-tbody" class="divide-y divide-light-outline-variant"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section aria-label="Recent security activity" class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant flex items-center justify-between gap-2">
+              <div class="flex items-center gap-4" role="tablist" aria-label="Activity view">
+                <button id="tab-recent-issues" type="button" role="tab" aria-selected="true" class="activity-tab pb-1 border-b-2 border-light-primary text-light-primary font-label text-label-lg" data-config-text="dashboard:activity.recentIssuesTab">Recent Issues</button>
+                <button id="tab-recent-scans" type="button" role="tab" aria-selected="false" class="activity-tab pb-1 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg" data-config-text="dashboard:activity.recentScansTab">Recent Scans</button>
+              </div>
+              <a id="activity-view-all" href="/pages/issues.html" class="text-label-md font-label text-light-primary hover:underline" data-config-text="dashboard:activity.viewAll">View All</a>
+            </div>
+            <div id="panel-recent-issues" role="tabpanel" class="divide-y divide-light-outline-variant"></div>
+            <div id="panel-recent-scans" role="tabpanel" class="hidden divide-y divide-light-outline-variant"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- QUICK SCAN MODAL -->
+  <div id="quick-scan-modal" role="dialog" aria-modal="true" aria-labelledby="quick-scan-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-light-scrim/50">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-light-outline-variant flex items-center justify-between">
+        <h2 id="quick-scan-title" class="font-title text-title-md text-light-on-surface">Run Quick Security Scan</h2>
+        <button id="close-quick-scan-btn" type="button" aria-label="Close modal" class="p-1 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="quick-scan-form" class="p-5 flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface">Target Project</span>
+          <select id="quick-scan-project" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface"></select>
+        </label>
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface">Scan Workflow</span>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="p-2.5 rounded border border-light-primary bg-light-primary-soft/50 cursor-pointer flex flex-col gap-0.5">
+              <div class="flex items-center gap-1.5">
+                <input type="radio" name="scan_workflow" value="sast" checked>
+                <span class="font-label text-label-md text-light-on-surface">Source Code</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Semgrep, Bandit, Trivy, Gitleaks</span>
+            </label>
+            <label class="p-2.5 rounded border border-light-outline-variant hover:border-light-primary cursor-pointer flex flex-col gap-0.5">
+              <div class="flex items-center gap-1.5">
+                <input type="radio" name="scan_workflow" value="dast">
+                <span class="font-label text-label-md text-light-on-surface">Live Website</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">OWASP ZAP Dynamic</span>
+            </label>
+          </div>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2 border-t border-light-outline-variant">
+          <button id="cancel-quick-scan-btn" type="button" class="px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">Cancel</button>
+          <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span>Start Scan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/config-loader.js"></script>
+  <script src="/js/api-client.js"></script>
+  <script src="/js/route-guard.js"></script>
+  <script src="/js/navigation.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

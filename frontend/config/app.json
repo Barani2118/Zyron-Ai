@@ -1,0 +1,15 @@
+{
+  "name": "Zyron-AI",
+  "shortName": "ZYRON-AI",
+  "description": "AI-powered application security and vulnerability management platform",
+  "version": "v2.4",
+  "supportEmail": "security@zyron-ai.local",
+  "engineStatus": {
+    "readySuffix": "Engines Ready",
+    "checking": "Checking engines..."
+  },
+  "brand": {
+    "showSubtitle": false,
+    "logoAlt": "Zyron-AI Shield Logo"
+  }
+}

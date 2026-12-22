@@ -1,0 +1,17 @@
+{
+  "title": "Account & Security Settings",
+  "subtitle": "Manage your developer profile, password, GitHub repository connection, and notification preferences.",
+  "saveButton": "Save Changes",
+  "profileSectionTitle": "User Profile",
+  "fullNameLabel": "Full Name",
+  "emailLabel": "Email Address",
+  "passwordSectionTitle": "Password & Authentication",
+  "currentPasswordLabel": "Current Password",
+  "newPasswordLabel": "New Password",
+  "confirmPasswordLabel": "Confirm New Password",
+  "updatePasswordButton": "Update Password",
+  "githubSectionTitle": "GitHub Integration & Remediation Policy",
+  "preferencesSectionTitle": "Notification & Application Preferences",
+  "sessionSectionTitle": "Session Controls",
+  "logoutButton": "Sign out of Zyron-AI"
+}

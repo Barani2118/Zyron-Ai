@@ -1,0 +1,31 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "close": "Close",
+    "loading": "Loading...",
+    "reset": "Reset",
+    "confirm": "Confirm",
+    "download": "Download",
+    "retry": "Retry"
+  },
+  "status": {
+    "notConfigured": "Not Configured",
+    "toolUnavailable": "Tool Unavailable",
+    "queued": "Queued",
+    "preparing": "Preparing",
+    "running": "Running",
+    "analysing": "Analysing",
+    "completed": "Completed",
+    "failed": "Failed",
+    "cancelled": "Cancelled"
+  },
+  "errors": {
+    "network": "Unable to reach the Zyron-AI backend server. Please verify Flask is running.",
+    "unauthorized": "Your session has expired. Please sign in again.",
+    "forbidden": "You do not have permission to access this resource."
+  }
+}

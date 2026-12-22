@@ -1,0 +1,39 @@
+/* Code Snippet, Diff Viewer, and Runner Console */
+.code-line {
+  display: flex;
+  padding: 0.25rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: pre;
+}
+
+.code-line-num {
+  width: 2.5rem;
+  flex-shrink: 0;
+  user-select: none;
+  color: var(--color-outline);
+  font-variant-numeric: tabular-nums;
+}
+
+.code-line-vulnerable {
+  background-color: var(--color-critical-bg);
+  color: var(--color-on-critical-bg);
+}
+
+.code-line-fixed {
+  background-color: var(--color-fixed-bg);
+  color: var(--color-on-fixed-bg);
+}
+
+.scanner-console {
+  background-color: var(--color-navy);
+  color: var(--color-on-navy);
+  border: 1px solid var(--color-navy-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  max-height: 300px;
+  overflow-y: auto;
+}

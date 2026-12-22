@@ -1,0 +1,42 @@
+{
+  "aiAnalysis": {
+    "titlePrefix": "AI Security Analysis",
+    "subtitle": "Scanner evidence remains isolated from Gemini AI interpretation and remediation guidance.",
+    "reanalyzeButton": "Run / Refresh Gemini Analysis",
+    "copyPatchButton": "Copy Patch",
+    "openDiffButton": "Open Side-by-Side Diff",
+    "approvalTitle": "Developer Approval Required",
+    "approvalBody": "Zyron-AI never modifies repository or uploaded source code automatically. Review the side-by-side comparison and explicitly approve before creating a remediated copy and triggering re-scan verification.",
+    "unavailableBanner": "Gemini AI API key is not configured. Configure GEMINI_API_KEY in backend .env to generate AI-assisted analysis."
+  },
+  "comparison": {
+    "title": "Code Fix Comparison",
+    "subtitle": "Compare original vulnerable code against Gemini AI's suggested fix before developer approval.",
+    "originalBadge": "Original · Vulnerable",
+    "fixedBadge": "Suggested Fix · Review Required",
+    "bottomTitle": "Ready for Developer Review",
+    "bottomBody": "Original source remains untouched until approved and explicitly applied to a separate working copy.",
+    "rejectButton": "Reject Patch",
+    "approveButton": "Review & Approve Fix →"
+  },
+  "approval": {
+    "title": "Explicit Developer Approval Gate",
+    "bannerBody": "Original source code is preserved unchanged until you explicitly approve and apply a remediation patch to a separate working copy.",
+    "notesLabel": "Review Note / Reason",
+    "autoRescanLabel": "Automatically trigger verification re-scan after applying to remediated working copy",
+    "rejectButton": "Reject Patch",
+    "approveButton": "Approve & Apply Fix"
+  },
+  "verification": {
+    "title": "Re-scan & Verification",
+    "subtitle": "Real scanner evidence comparing pre-patch and post-patch findings on the remediated working copy.",
+    "pipelineTitle": "Remediation Lifecycle Pipeline",
+    "auditTitle": "Remediation Audit History",
+    "outcomes": {
+      "Successfully Fixed": "Successfully Fixed",
+      "Still Vulnerable": "Still Vulnerable",
+      "Partially Resolved": "Partially Resolved",
+      "Verification Failed": "Verification Failed"
+    }
+  }
+}

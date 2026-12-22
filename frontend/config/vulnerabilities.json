@@ -1,0 +1,41 @@
+{
+  "scanResults": {
+    "titlePrefix": "Scan",
+    "exportPdf": "Export PDF",
+    "triageAll": "Triage All Issues",
+    "emptyTitle": "No vulnerabilities detected in this scan",
+    "emptyDescription": "The executed scanner engines completed with zero findings for this target."
+  },
+  "issuesListing": {
+    "title": "Security Issues",
+    "subtitle": "Triage correlated findings across SAST, secret detection, dependency, and DAST scanners.",
+    "exportButton": "Export Findings",
+    "analyzeTopButton": "Analyze Top Critical",
+    "searchPlaceholder": "Search title, CWE, CVE, file path...",
+    "emptyTitle": "No matching vulnerabilities",
+    "emptyDescription": "Run a security scan or relax your active search and severity filters."
+  },
+  "detail": {
+    "compareButton": "Compare Code Fix",
+    "analyzeButton": "Analyze with Gemini AI",
+    "evidenceTitle": "Scanner Evidence & Context",
+    "remediationTitle": "Remediation Status & Actions",
+    "timelineTitle": "Audit Timeline"
+  },
+  "severities": {
+    "critical": "Critical",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low",
+    "info": "Informational"
+  },
+  "statuses": {
+    "open": "Open",
+    "in_review": "In Review",
+    "fix_proposed": "Fix Proposed",
+    "approved": "Approved",
+    "fixed": "Fixed",
+    "accepted_risk": "Accepted Risk",
+    "false_positive": "False Positive"
+  }
+}

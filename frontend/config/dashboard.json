@@ -1,0 +1,51 @@
+{
+  "title": "Security Overview",
+  "subtitleTemplate": "Posture across {projects} monitored targets and {scans} recorded scans",
+  "actions": {
+    "addProject": "Add Project",
+    "exportSummary": "Export Summary"
+  },
+  "cards": {
+    "criticalHigh": {
+      "label": "Critical & High Issues",
+      "linkText": "View prioritized queue →"
+    },
+    "projectsRisk": {
+      "label": "Projects at Risk",
+      "totalSuffix": "active projects"
+    },
+    "remediationRate": {
+      "label": "Remediation Rate",
+      "fixedSeparator": "fixed /",
+      "totalSuffix": "total"
+    },
+    "recentScans": {
+      "label": "Total Scans",
+      "completedSuffix": "completed"
+    }
+  },
+  "trend": {
+    "title": "Vulnerability Trend",
+    "subtitle": "Open Critical/High findings vs. verified remediations",
+    "fullReport": "Full Report"
+  },
+  "scanners": {
+    "title": "Scanner Execution Summary",
+    "subtitle": "Active SAST, secret, dependency & DAST engines",
+    "configure": "Configure",
+    "distributionLabel": "Open Severity Distribution"
+  },
+  "projectTable": {
+    "title": "Project Security Status",
+    "viewAllPrefix": "All Projects",
+    "emptyTitle": "No projects yet",
+    "emptyDescription": "Create your first project from a GitHub repository, ZIP archive, or authorised website URL."
+  },
+  "activity": {
+    "recentIssuesTab": "Recent Issues",
+    "recentScansTab": "Recent Scans",
+    "viewAll": "View All",
+    "emptyIssues": "No open security issues recorded yet.",
+    "emptyScans": "No scans have been executed yet."
+  }
+}

@@ -1,0 +1,136 @@
+/* Surface & Text Color Utilities */
+.bg-navy { background-color: var(--color-navy); }
+.bg-navy-surface { background-color: var(--color-navy-surface); }
+.text-on-navy { color: var(--color-on-navy); }
+.text-on-navy\/60 { color: rgba(248, 250, 252, 0.6); }
+.text-on-navy\/70 { color: rgba(248, 250, 252, 0.7); }
+.text-on-navy\/80 { color: rgba(248, 250, 252, 0.8); }
+.text-on-navy\/90 { color: rgba(248, 250, 252, 0.9); }
+
+.bg-light-background { background-color: var(--color-background); }
+.bg-light-surface { background-color: var(--color-surface); }
+.bg-light-surface\/70 { background-color: rgba(248, 250, 252, 0.7); }
+.bg-light-surface-container-lowest { background-color: var(--color-surface-container-lowest); }
+.bg-light-surface-container-low { background-color: var(--color-surface-container-low); }
+.bg-light-surface-container { background-color: var(--color-surface-container); }
+
+.bg-light-primary { background-color: var(--color-primary); }
+.bg-light-primary-container { background-color: var(--color-primary-container); }
+.bg-light-primary-soft { background-color: var(--color-primary-soft); }
+.bg-light-primary-soft\/30 { background-color: rgba(239, 246, 255, 0.3); }
+.bg-light-primary-soft\/40 { background-color: rgba(239, 246, 255, 0.4); }
+.bg-light-primary-soft\/50 { background-color: rgba(239, 246, 255, 0.5); }
+.bg-light-scrim\/50 { background-color: rgba(11, 28, 48, 0.5); }
+
+.text-light-on-surface { color: var(--color-on-surface); }
+.text-light-on-surface-variant { color: var(--color-on-surface-variant); }
+.text-light-outline { color: var(--color-outline); }
+.text-light-primary { color: var(--color-primary); }
+.text-light-on-primary { color: var(--color-on-primary); }
+.text-light-on-primary-container { color: var(--color-on-primary-container); }
+.text-light-on-primary-container\/90 { color: rgba(255, 255, 255, 0.9); }
+.text-light-on-primary-soft { color: var(--color-on-primary-soft); }
+.text-light-inverse-primary { color: var(--color-inverse-primary); }
+
+/* Severity Colors */
+.bg-critical { background-color: var(--color-critical); }
+.bg-critical-bg { background-color: var(--color-critical-bg); }
+.bg-critical-bg\/30 { background-color: rgba(254, 242, 242, 0.3); }
+.text-critical { color: var(--color-critical); }
+.text-on-critical { color: var(--color-on-critical); }
+.text-on-critical-bg { color: var(--color-on-critical-bg); }
+.text-dark-error { color: var(--color-dark-error); }
+
+.bg-high { background-color: var(--color-high); }
+.bg-high-bg { background-color: var(--color-high-bg); }
+.text-high { color: var(--color-high); }
+.text-on-high-bg { color: var(--color-on-high-bg); }
+
+.bg-medium { background-color: var(--color-medium); }
+.bg-medium-bg { background-color: var(--color-medium-bg); }
+.bg-medium-bg\/50 { background-color: rgba(255, 251, 235, 0.5); }
+.text-on-medium-bg { color: var(--color-on-medium-bg); }
+
+.bg-low { background-color: var(--color-low); }
+.bg-low-bg { background-color: var(--color-low-bg); }
+.text-on-low-bg { color: var(--color-on-low-bg); }
+
+.bg-fixed { background-color: var(--color-fixed); }
+.bg-fixed-bg { background-color: var(--color-fixed-bg); }
+.text-fixed { color: var(--color-fixed); }
+.text-on-fixed { color: var(--color-on-fixed); }
+.text-on-fixed-bg { color: var(--color-on-fixed-bg); }
+
+.bg-info-bg { background-color: var(--color-info-bg); }
+.text-on-info-bg { color: var(--color-on-info-bg); }
+
+/* Borders & Dividers */
+.border { border-width: 1px; }
+.border-2 { border-width: 2px; }
+.border-t { border-top-width: 1px; }
+.border-b { border-bottom-width: 1px; }
+.border-b-2 { border-bottom-width: 2px; }
+.border-l { border-left-width: 1px; }
+.border-r { border-right-width: 1px; }
+.border-dashed { border-style: dashed; }
+.border-transparent { border-color: transparent; }
+.border-navy-border { border-color: var(--color-navy-border); }
+.border-light-outline { border-color: var(--color-outline); }
+.border-light-outline-variant { border-color: var(--color-outline-variant); }
+.border-light-primary { border-color: var(--color-primary); }
+.border-light-primary\/30 { border-color: rgba(0, 55, 176, 0.3); }
+.border-critical { border-color: var(--color-critical); }
+.border-critical\/40 { border-color: rgba(220, 38, 38, 0.4); }
+.border-medium\/30 { border-color: rgba(180, 83, 9, 0.3); }
+.border-fixed { border-color: var(--color-fixed); }
+
+.divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-top-width: 1px;
+}
+.divide-light-outline-variant > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--color-outline-variant);
+}
+
+/* Radii & Shadows */
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded { border-radius: var(--radius-default); }
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-full { border-radius: var(--radius-full); }
+
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+.shadow-xl { box-shadow: var(--shadow-xl); }
+
+/* Transitions & Hover States */
+.transition-colors { transition-property: color, background-color, border-color; }
+.transition-transform { transition-property: transform; }
+.duration-state-change { transition-duration: var(--duration-state); }
+.duration-surface-enter { transition-duration: var(--duration-enter); }
+.ease-state-change { transition-timing-function: var(--ease-state); }
+.ease-surface-enter { transition-timing-function: var(--ease-enter); }
+
+.hover\:bg-navy:hover { background-color: var(--color-navy); }
+.hover\:bg-navy-surface:hover { background-color: var(--color-navy-surface); }
+.hover\:text-on-navy:hover { color: var(--color-on-navy); }
+.hover\:bg-light-primary-container:hover { background-color: var(--color-primary-container); }
+.hover\:bg-light-surface-container-low:hover { background-color: var(--color-surface-container-low); }
+.hover\:bg-light-surface-container-low\/60:hover { background-color: rgba(241, 245, 249, 0.6); }
+.hover\:bg-light-surface-container:hover { background-color: var(--color-surface-container); }
+.hover\:bg-critical-bg:hover { background-color: var(--color-critical-bg); }
+.hover\:bg-critical-bg\/50:hover { background-color: rgba(254, 242, 242, 0.5); }
+.hover\:text-light-primary:hover { color: var(--color-primary); }
+.hover\:text-light-on-surface:hover { color: var(--color-on-surface); }
+.hover\:border-light-primary:hover { border-color: var(--color-primary); }
+.hover\:border-light-inverse-primary\/50:hover { border-color: rgba(147, 197, 253, 0.5); }
+.hover\:border-critical:hover { border-color: var(--color-critical); }
+.hover\:border-high:hover { border-color: var(--color-high); }
+.hover\:border-medium:hover { border-color: var(--color-medium); }
+.hover\:border-low:hover { border-color: var(--color-low); }
+.hover\:border-fixed:hover { border-color: var(--color-fixed); }
+.hover\:opacity-95:hover { opacity: 0.95; }
+
+/* Card subtle elevation */
+.bg-light-surface-container-lowest.rounded-md {
+  box-shadow: 0 1px 2px rgba(11, 28, 48, 0.04);
+}

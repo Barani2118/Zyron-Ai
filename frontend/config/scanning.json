@@ -1,0 +1,55 @@
+{
+  "zipUpload": {
+    "title": "Upload Source Code Archive",
+    "subtitle": "Upload a compressed .zip source archive for isolated static analysis, secret detection, and dependency scanning.",
+    "projectNameLabel": "Project Name",
+    "dropzoneTitle": "Drag and drop your archive here",
+    "dropzoneHint": "Accepted format: .zip · Enforced ZIP Slip, symlink, and archive size protection",
+    "browseButton": "Browse Files",
+    "configureScanButton": "Configure Security Scan →",
+    "saveButton": "Save to Projects"
+  },
+  "websiteScan": {
+    "title": "Add Authorised Website Target",
+    "subtitle": "Register a web application or API endpoint for dynamic security testing with OWASP ZAP.",
+    "urlLabel": "Target Base URL",
+    "urlPlaceholder": "https://staging.example.com",
+    "environmentLabel": "Environment",
+    "scopeTitle": "Scan Scope & Exclusions",
+    "includedPathsLabel": "Included Path Prefixes",
+    "excludedPathsLabel": "Excluded Paths",
+    "rateLimitNotice": "SSRF protection blocks localhost, private networks, and cloud metadata IPs. HTTPS confirms transport encryption only and does not prove absence of application flaws.",
+    "attestationText": "Authorised Target Confirmation: I confirm that I own or have explicit written authorization to run dynamic security testing against this target URL.",
+    "submitButton": "Add Website Target →"
+  },
+  "configuration": {
+    "title": "Security Scan Configuration",
+    "subtitle": "Select a dedicated scanning workflow: static source-code analysis or authorised live website dynamic testing.",
+    "workflowSourceTitle": "Workflow 1: Source-Code & Dependency Scanning",
+    "workflowSourceDesc": "Semgrep (SAST), Bandit (Python), Trivy (Deps/IaC), Gitleaks (Secrets)",
+    "workflowWebsiteTitle": "Workflow 2: Authorised Live Website Scanning",
+    "workflowWebsiteDesc": "OWASP ZAP Dynamic Application Security Testing (DAST)",
+    "startSourceButton": "Start Source Scan",
+    "startWebsiteButton": "Start Website Scan"
+  },
+  "progress": {
+    "titlePrefix": "Live Scan Progress",
+    "abortButton": "Abort Scan",
+    "viewResultsButton": "View Results →",
+    "consoleHeader": "[zyron-scanner] Streaming real backend execution telemetry..."
+  },
+  "history": {
+    "title": "Scan History & Execution Log",
+    "subtitle": "Complete audit trail of source-code, verification, and authorised live website security scans.",
+    "newScanButton": "Configure New Scan",
+    "emptyTitle": "No scans recorded yet",
+    "emptyDescription": "Start a source-code or website scan from Security Scanning to view execution history."
+  },
+  "monitoring": {
+    "title": "Scheduled Scan Monitoring",
+    "subtitle": "Configure recurring scan cadences, monitor execution history, and track newly discovered or recurring findings.",
+    "createButton": "Create Schedule",
+    "emptyTitle": "No scheduled scans configured",
+    "emptyDescription": "Create a monitoring schedule for any owned project to track regressions automatically."
+  }
+}

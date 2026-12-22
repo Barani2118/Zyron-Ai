@@ -1,0 +1,57 @@
+{
+  "listing": {
+    "title": "Projects",
+    "subtitle": "Manage connected GitHub repositories, uploaded ZIP archives, and authorised live web targets.",
+    "syncGithub": "Sync GitHub",
+    "addProject": "Add Project",
+    "searchPlaceholder": "Filter by repository or project name...",
+    "emptyTitle": "No matching projects found",
+    "emptyDescription": "Create a new project or adjust your search and filter criteria.",
+    "deleteConfirmTitle": "Delete Project",
+    "deleteConfirmMessage": "Deleting this project will permanently remove its scans, vulnerability records, and remediation history."
+  },
+  "creation": {
+    "title": "Add a New Security Project",
+    "subtitle": "Create a project record and select a source integration method to onboard codebases or authorised web targets into Zyron-AI.",
+    "backToProjects": "Back to Projects",
+    "steps": [
+      "Choose Source Type",
+      "Configure Target & Scope",
+      "Select Scanners & Run"
+    ],
+    "nameLabel": "Project Name",
+    "namePlaceholder": "e.g., billing-api-service",
+    "descriptionLabel": "Description (Optional)",
+    "descriptionPlaceholder": "Short summary of service, language stack, or scope",
+    "typeLabel": "Project Category",
+    "options": {
+      "github": {
+        "title": "GitHub Integration",
+        "description": "Authorize public and private GitHub repositories, select target branches, and run SAST and secret scans.",
+        "bullets": [
+          "Semgrep, Bandit, Trivy, Gitleaks",
+          "Branch-level tracking"
+        ],
+        "cta": "Connect GitHub"
+      },
+      "zip": {
+        "title": "ZIP Archive Upload",
+        "description": "Upload an offline source-code archive for isolated static analysis, secret scanning, and dependency auditing.",
+        "bullets": [
+          ".zip archives with strict path validation",
+          "SHA-256 & isolated workspace extraction"
+        ],
+        "cta": "Upload Archive"
+      },
+      "website": {
+        "title": "Authorised Website URL",
+        "description": "Register a staging or production web application URL for dynamic security testing with OWASP ZAP.",
+        "bullets": [
+          "OWASP ZAP Baseline & Passive DAST",
+          "Requires explicit ownership attestation"
+        ],
+        "cta": "Add Website Target"
+      }
+    }
+  }
+}
