@@ -2,7 +2,7 @@
 
 Zyron-AI is a full-stack cybersecurity platform built with **Vanilla HTML5/CSS3/JS**, **Python Flask**, **MySQL 8.x**, **Google Gemini API**, and five industry-standard security scanners (**Semgrep**, **Bandit**, **Gitleaks**, **Trivy**, and **OWASP ZAP**).
 
-## 1. Required Software (Windows 11)
+## 1. Required Software 
 
 - **Python 3.11 or 3.12** (installed with `py` launcher or `python` in PATH)
 - **MySQL Server 8.x** running on `localhost:3306`
